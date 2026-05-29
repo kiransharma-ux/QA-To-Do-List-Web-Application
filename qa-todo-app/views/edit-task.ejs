@@ -1,0 +1,93 @@
+<section class="panel form-panel">
+  <div class="panel-header">
+    <div>
+      <span class="eyebrow">Task Details</span>
+      <h2>Edit QA task</h2>
+      <p>Update task details, status, and test observations.</p>
+    </div>
+  </div>
+
+  <% if (errors && errors.length) { %>
+    <div class="alert error">
+      <% errors.forEach((error) => { %>
+        <p><%= error %></p>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <form class="task-form" action="/tasks/edit/<%= task.id %>" method="POST">
+    <div class="field">
+      <label for="title">Task Title <span>*</span></label>
+      <input id="title" name="title" type="text" value="<%= task.title || '' %>" placeholder="Enter QA task title" required>
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4" placeholder="Briefly describe the issue or test task"><%= task.description || '' %></textarea>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="priority">Priority <span>*</span></label>
+        <select id="priority" name="priority" required>
+          <option value="">Select priority</option>
+          <% helpers.priorities.forEach((priority) => { %>
+            <option value="<%= priority %>" <%= task.priority === priority ? 'selected' : '' %>><%= priority %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="status">Status <span>*</span></label>
+        <select id="status" name="status" required>
+          <option value="">Select status</option>
+          <% helpers.statuses.forEach((status) => { %>
+            <option value="<%= status %>" <%= task.status === status ? 'selected' : '' %>><%= status %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="due_date">Due Date</label>
+        <input id="due_date" name="due_date" type="date" value="<%= task.due_date || '' %>">
+      </div>
+
+      <div class="field">
+        <label for="assigned_tester">Assigned Tester</label>
+        <input id="assigned_tester" name="assigned_tester" type="text" value="<%= task.assigned_tester || '' %>" placeholder="Tester name">
+      </div>
+
+      <div class="field">
+        <label for="assigned_to">Assigned To</label>
+        <select id="assigned_to" name="assigned_to">
+          <option value="">Unassigned</option>
+          <% users.forEach((user) => { %>
+            <option value="<%= user.id %>" <%= Number(task.assigned_to) === Number(user.id) ? 'selected' : '' %>><%= user.name %> (<%= user.role %>)</option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="steps_to_reproduce">Steps to Reproduce</label>
+      <textarea id="steps_to_reproduce" name="steps_to_reproduce" rows="5" placeholder="1. Open page&#10;2. Perform action&#10;3. Observe result"><%= task.steps_to_reproduce || '' %></textarea>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="expected_result">Expected Result</label>
+        <textarea id="expected_result" name="expected_result" rows="4" placeholder="What should happen?"><%= task.expected_result || '' %></textarea>
+      </div>
+
+      <div class="field">
+        <label for="actual_result">Actual Result</label>
+        <textarea id="actual_result" name="actual_result" rows="4" placeholder="What actually happened?"><%= task.actual_result || '' %></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn ghost" href="/tasks">Cancel</a>
+      <button class="btn primary" type="submit">Update Task</button>
+    </div>
+  </form>
+</section>

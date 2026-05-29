@@ -1,0 +1,51 @@
+<section class="panel form-panel">
+  <div class="panel-header">
+    <div>
+      <span class="eyebrow">User Details</span>
+      <h2>Add user</h2>
+      <p>Create an account for a tester, developer, admin, or requester.</p>
+    </div>
+  </div>
+
+  <% if (errors && errors.length) { %>
+    <div class="alert error">
+      <% errors.forEach((error) => { %>
+        <p><%= error %></p>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <form class="task-form" action="/users/add" method="POST">
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">Name <span>*</span></label>
+        <input id="name" name="name" type="text" value="<%= user.name || '' %>" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span>*</span></label>
+        <input id="email" name="email" type="email" value="<%= user.email || '' %>" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password <span>*</span></label>
+        <input id="password" name="password" type="password" required>
+      </div>
+
+      <div class="field">
+        <label for="role">Role <span>*</span></label>
+        <select id="role" name="role" required>
+          <option value="">Select role</option>
+          <% roles.forEach((role) => { %>
+            <option value="<%= role %>" <%= user.role === role ? 'selected' : '' %>><%= role %></option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a class="btn ghost" href="/users">Cancel</a>
+      <button class="btn primary" type="submit">Save User</button>
+    </div>
+  </form>
+</section>

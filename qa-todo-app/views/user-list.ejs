@@ -1,0 +1,65 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <span class="eyebrow">Admin Section</span>
+      <h2>User Management</h2>
+      <p>Manage application users and their access roles.</p>
+    </div>
+    <a class="btn primary" href="/users/add">Add User</a>
+  </div>
+
+  <% if (users.length === 0) { %>
+    <div class="empty-state">
+      <h2>No users found</h2>
+      <p>Add the first user to begin assigning tasks.</p>
+      <a class="btn primary" href="/users/add">Add User</a>
+    </div>
+  <% } else { %>
+    <div class="user-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Created Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach((user) => { %>
+            <tr>
+              <td><strong><%= user.name %></strong></td>
+              <td><%= user.email %></td>
+              <td><span class="badge role"><%= user.role %></span></td>
+              <td><%= createdDate(user.created_at) %></td>
+              <td>
+                <form action="/users/toggle/<%= user.id %>" method="POST">
+                  <button
+                    class="status-toggle <%= Number(user.is_active) === 1 ? 'active' : 'inactive' %>"
+                    type="submit"
+                    <%= currentUser.id === user.id ? 'disabled title="You cannot deactivate your own account."' : '' %>
+                  >
+                    <span class="toggle-dot"></span>
+                    <span><%= Number(user.is_active) === 1 ? 'Active' : 'Inactive' %></span>
+                  </button>
+                </form>
+              </td>
+              <td>
+                <div class="table-actions">
+                  <a class="btn small edit" href="/users/edit/<%= user.id %>">Edit</a>
+                  <% if (currentUser.id !== user.id) { %>
+                    <form action="/users/delete/<%= user.id %>" method="POST" data-confirm-delete>
+                      <button class="btn small danger" type="submit">Delete</button>
+                    </form>
+                  <% } %>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>

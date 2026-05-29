@@ -1,0 +1,113 @@
+<section class="panel task-tools">
+  <div class="filter-tabs" role="tablist" aria-label="Task filters">
+    <button class="tab-btn active" type="button" data-filter="all">All</button>
+    <button class="tab-btn" type="button" data-filter="Pending">Pending</button>
+    <button class="tab-btn" type="button" data-filter="In Progress">In Progress</button>
+    <button class="tab-btn" type="button" data-filter="Done">Done</button>
+  </div>
+
+  <div class="sort-box">
+    <label for="taskSort">Sort by</label>
+    <select id="taskSort">
+      <option value="newest">Newest</option>
+      <option value="due">Due Date</option>
+      <option value="priority">Priority</option>
+    </select>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <span class="eyebrow">All Tasks</span>
+      <h2>QA task list</h2>
+    </div>
+    <% if (helpers.canAddTask(currentUser)) { %>
+      <a class="btn primary" href="/tasks/add">Add Task</a>
+    <% } %>
+  </div>
+
+  <% if (tasks.length === 0) { %>
+    <div class="empty-state">
+      <h2>No tasks found</h2>
+      <p>Your task list is ready for the first QA item.</p>
+      <% if (helpers.canAddTask(currentUser)) { %>
+        <a class="btn primary" href="/tasks/add">Add Task</a>
+      <% } %>
+    </div>
+  <% } else { %>
+    <div class="task-list" id="taskList">
+      <% tasks.forEach((task) => { %>
+        <article
+          class="task-card"
+          data-task-card
+          data-status="<%= task.status %>"
+          data-priority="<%= task.priority %>"
+          data-created="<%= task.created_at %>"
+          data-due="<%= task.due_date || '' %>"
+        >
+          <div class="task-main">
+            <div class="task-title-row">
+              <h3><%= task.title %></h3>
+              <span class="badge priority <%= helpers.priorityClass(task.priority) %>"><%= task.priority %></span>
+            </div>
+
+            <p class="task-meta">
+              Due <%= helpers.formatDate(task.due_date) %> -
+              Assigned to <%= task.assigned_to_name || task.assigned_tester || 'Unassigned' %> -
+              Created by <%= task.created_by_name || 'Unknown' %> -
+              Created <%= helpers.createdDate(task.created_at) %>
+            </p>
+
+            <p class="task-description"><%= task.description || 'No description provided.' %></p>
+
+            <dl class="task-detail-grid">
+              <div>
+                <dt>Steps to Reproduce</dt>
+                <dd><%= task.steps_to_reproduce || 'Not provided' %></dd>
+              </div>
+              <div>
+                <dt>Expected Result</dt>
+                <dd><%= task.expected_result || 'Not provided' %></dd>
+              </div>
+              <div>
+                <dt>Actual Result</dt>
+                <dd><%= task.actual_result || 'Not provided' %></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="task-actions">
+            <span class="badge status <%= helpers.statusClass(task.status) %>"><%= task.status %></span>
+
+            <% if (helpers.canEditTask(currentUser, task)) { %>
+              <a class="btn small edit" href="/tasks/edit/<%= task.id %>">Edit</a>
+            <% } %>
+
+            <% if (helpers.canUpdateStatus(currentUser, task)) { %>
+              <form action="/tasks/status/<%= task.id %>" method="POST">
+                <input type="hidden" name="status" value="Done">
+                <button class="btn small complete" type="submit" <%= task.status === 'Done' ? 'disabled' : '' %>>Mark Done</button>
+              </form>
+
+              <form action="/tasks/status/<%= task.id %>" method="POST">
+                <label class="sr-only" for="status-<%= task.id %>">Change Status</label>
+                <select id="status-<%= task.id %>" name="status" class="status-select" data-auto-submit>
+                  <% helpers.statuses.forEach((status) => { %>
+                    <option value="<%= status %>" <%= task.status === status ? 'selected' : '' %>><%= status %></option>
+                  <% }) %>
+                </select>
+              </form>
+            <% } %>
+
+            <% if (helpers.canDeleteTask(currentUser, task)) { %>
+              <form action="/tasks/delete/<%= task.id %>" method="POST" data-confirm-delete>
+                <button class="btn small danger" type="submit">Delete</button>
+              </form>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>

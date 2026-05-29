@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | QA To-Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">QA</span>
+        <span>
+          <strong>QA Tasks</strong>
+          <small>Testing Planner</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="Primary navigation">
+        <a class="<%= activePage === 'dashboard' ? 'active' : '' %>" href="/">
+          <span class="nav-icon">D</span>
+          Dashboard
+        </a>
+        <% if (currentUser && ['Admin', 'QA', 'User'].includes(currentUser.role)) { %>
+          <a class="<%= activePage === 'add' ? 'active' : '' %>" href="/tasks/add">
+            <span class="nav-icon">+</span>
+            Add Task
+          </a>
+        <% } %>
+        <a class="<%= activePage === 'tasks' ? 'active' : '' %>" href="/tasks">
+          <span class="nav-icon">L</span>
+          Task List
+        </a>
+        <% if (currentUser && currentUser.role === 'Admin') { %>
+          <a class="<%= activePage === 'users' ? 'active' : '' %>" href="/users">
+            <span class="nav-icon">U</span>
+            User Management
+          </a>
+        <% } %>
+        <% if (currentUser) { %>
+          <a href="/logout">
+            <span class="nav-icon">O</span>
+            Logout
+          </a>
+        <% } %>
+      </nav>
+
+      <div class="sidebar-note">
+        <span>QA Note</span>
+        <p>Testing shows the presence, not the absence of bugs.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">QA Workspace</span>
+          <h1><%= title %></h1>
+        </div>
+        <div class="topbar-actions">
+          <% if (currentUser) { %>
+            <div class="user-chip">
+              <strong><%= currentUser.name %></strong>
+              <span><%= currentUser.role %></span>
+            </div>
+          <% } %>
+          <% if (currentUser && ['Admin', 'QA', 'User'].includes(currentUser.role)) { %>
+            <a class="btn primary" href="/tasks/add">New Task</a>
+          <% } %>
+        </div>
+      </header>
+
+      <%- body %>
+    </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

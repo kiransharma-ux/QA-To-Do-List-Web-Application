@@ -1,0 +1,10 @@
+{
+  "name": "qa-todo-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix qa-todo-app run dev",
+    "start": "npm --prefix qa-todo-app start",
+    "install-app": "npm --prefix qa-todo-app install"
+  }
+}
